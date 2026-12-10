@@ -1,0 +1,17 @@
+{
+  "name": "BIT Operating Systems Lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "remoteUser": "vscode",
+
+  "postCreateCommand": "bash site/setup.sh",
+  "postStartCommand": "bash site/start.sh",
+
+  "forwardPorts": [8080],
+
+  "portsAttributes": {
+    "8080": {
+      "label": "BIT Cafe",
+      "onAutoForward": "notify"
+    }
+  }
+}

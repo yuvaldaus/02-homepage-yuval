@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ניהול משתמשים | קפה BIT</title>
+
+  <style>
+    /* 1. עיצוב כללי */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #171717;
+      line-height: 1.6;
+    }
+
+    /* 2. הכותרת העליונה */
+    header {
+      background: white;
+      border-bottom: 1px solid #dddddd;
+      padding: 20px;
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #006b50;
+      text-decoration: none;
+    }
+
+    .account {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* 3. כרטיס יצירת משתמש */
+    main {
+      max-width: 540px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      padding: 30px;
+      background: white;
+      border: 1px solid #dddddd;
+      border-radius: 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #666666;
+    }
+
+    /* 4. שדות הטופס */
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 12px;
+      border: 1px solid #bbbbbb;
+      border-radius: 8px;
+      background: white;
+      color: #171717;
+      font: inherit;
+    }
+
+    .hint {
+      margin: -12px 0 20px;
+      color: #666666;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #006b50;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00513c;
+    }
+
+    .submit-button {
+      width: 100%;
+    }
+
+    .logout-button {
+      padding: 8px 16px;
+      border: 1px solid #dddddd;
+      background: white;
+      color: #171717;
+    }
+
+    .logout-button:hover {
+      background: #eeeeee;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #006b50;
+      outline-offset: 3px;
+    }
+    /* מקום לטופס ולרשימת המשתמשים */
+main {
+  max-width: 900px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.users-table th {
+  background: #f4f7f5;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- כותרת האתר ויציאה מהחשבון -->
+  <header>
+    <div class="header-content">
+
+      <a class="logo" href="/">
+        <span dir="ltr">BIT</span> | קפה ביט
+      </a>
+
+      <div class="account">
+        <span>מחובר בתור <b dir="ltr">admin</b></span>
+
+        <form action="/logout" method="post">
+          <!-- השרת יחליף את הסימון באסימון הגנה -->
+          <input type="hidden" name="csrf_token"
+                 value="{{CSRF_TOKEN}}">
+
+          <button class="logout-button" type="submit">
+            התנתקות
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- הפעולה היחידה של admin בשלב הזה -->
+  <main>
+    <section class="card" style="margin-top: 24px;">
+  <h2>משתמשי המערכת</h2>
+  <p class="intro">
+    המשתמשים נקראים מתוך Linux בכל טעינה של העמוד.
+  </p>
+
+  <div style="overflow-x: auto;">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th scope="col">שם משתמש</th>
+          <th scope="col">תפקיד</th>
+          <th scope="col">קבוצת Linux</th>
+          <th scope="col">UID</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {{USER_ROWS}}
+      </tbody>
+    </table>
+  </div>
+</section>
+    <section class="card" aria-labelledby="page-title">
+
+      <h1 id="page-title">יצירת משתמש חדש</h1>
+      <p class="intro">הגדירו פרטי כניסה ובחרו תפקיד.</p>
+      <!-- הודעת הצלחה או שגיאה שהשרת ממלא -->
+      <p role="status">{{MESSAGE}}</p>
+      <form action="/users/create" method="post">
+
+        <!-- הגנה על הפעולה: הערך יגיע מהשרת -->
+        <input type="hidden" name="csrf_token"
+               value="{{CSRF_TOKEN}}">
+
+        <label for="username">שם משתמש</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          dir="ltr"
+          pattern="[a-z][a-z0-9_]{0,30}"
+          maxlength="31"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="username-hint"
+          required
+        >
+
+        <p id="username-hint" class="hint">
+          התחילו באות אנגלית קטנה. אפשר להוסיף ספרות וקו תחתון.
+        </p>
+
+        <label for="password">סיסמה</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          dir="ltr"
+          autocomplete="new-password"
+          maxlength="128"
+          required
+        >
+
+        <label for="role">תפקיד</label>
+        <select id="role" name="role" required>
+          <option value="" disabled selected>בחרו תפקיד</option>
+          <option value="management">מנהל</option>
+          <option value="marketing">שיווק</option>
+          <option value="kitchen">מטבח</option>
+        </select>
+
+        <button class="submit-button" type="submit">
+          יצירת משתמש
+        </button>
+
+      </form>
+    </section>
+  </main>
+<script src="/password.js" defer></script>
+</body>
+</html>
