@@ -1,0 +1,253 @@
+/* 1. עיצוב כללי */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #171717;
+      line-height: 1.6;
+    }
+
+    /* 2. הכותרת העליונה */
+    header {
+      background: white;
+      border-bottom: 1px solid #dddddd;
+      padding: 20px;
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #006b50;
+      text-decoration: none;
+    }
+
+    .account {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* 3. כרטיס יצירת משתמש */
+    main {
+      max-width: 540px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      padding: 30px;
+      background: white;
+      border: 1px solid #dddddd;
+      border-radius: 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #666666;
+    }
+
+    /* 4. שדות הטופס */
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 12px;
+      border: 1px solid #bbbbbb;
+      border-radius: 8px;
+      background: white;
+      color: #171717;
+      font: inherit;
+    }
+
+    .hint {
+      margin: -12px 0 20px;
+      color: #666666;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #006b50;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00513c;
+    }
+
+    .submit-button {
+      width: 100%;
+    }
+
+    .logout-button {
+      padding: 8px 16px;
+      border: 1px solid #dddddd;
+      background: white;
+      color: #171717;
+    }
+
+    .logout-button:hover {
+      background: #eeeeee;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #006b50;
+      outline-offset: 3px;
+    }
+    /* מקום לטופס ולרשימת המשתמשים */
+main {
+  max-width: 900px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.users-table th {
+  background: #f4f7f5;
+}
+/* הצגת הרשאות */
+.card + .card {
+  margin-top: 24px;
+}
+
+.permissions-scroll {
+  overflow-x: auto;
+}
+
+.permissions-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.permissions-table th,
+.permissions-table td {
+  padding: 12px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.permissions-table th {
+  background: #f4f7f5;
+}
+
+.permission-write {
+  color: #006b50;
+  font-weight: bold;
+}
+
+.permission-folder {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+}
+
+.permission-folder h3 {
+  margin-top: 0;
+}
+
+.permission-folder p {
+  margin: 8px 0;
+}
+
+.permission-folder summary {
+  color: #006b50;
+  cursor: pointer;
+}
+
+.permission-folder pre {
+  padding: 12px;
+  background: #f4f7f5;
+  overflow-x: auto;
+  text-align: left;
+}
+
+.permission-note {
+  color: #666666;
+}
+
+code {
+  unicode-bidi: isolate;
+}
+
+/* פריסת ניהול: תפריט מימין, תוכן משמאל */
+[hidden] { display: none !important; }
+body { font-size: 17px; }
+.header-content { max-width: 1440px; }
+.admin-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1440px; margin: auto; align-items: start; }
+.sidebar { position: sticky; top: 20px; margin: 24px 16px; padding: 20px 12px; background: white; border: 1px solid #ddd; border-radius: 16px; }
+.sidebar-label { margin: 0 12px 16px; color: #666; font-size: 14px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 8px; }
+.sidebar nav a { text-decoration: none; color: #333; padding: 12px 16px; border-inline-start: 4px solid transparent; border-radius: 8px; font-weight: bold; }
+.sidebar nav a:hover { background: #f4f7f5; }
+.sidebar nav a[aria-current="page"] { background: #e0f2e9; color: #00513c; border-inline-start-color: #006b50; }
+.sidebar-note { font-size: 12px; color: #666; margin: 28px 12px 0; }
+main { width: 100%; max-width: none; min-width: 0; margin: 24px 0; padding: 0 24px 32px; }
+main > h1 { margin-bottom: 24px; }
+.eyebrow { color: #666; font-size: 14px; margin: 0 0 4px; }
+.card + .card { margin-top: 0; }
+.card > h2:first-child { margin-top: 0; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.refresh-button { display: inline-block; color: #006b50; border: 1px solid #b8d5c9; border-radius: 8px; padding: 8px 16px; text-decoration: none; }
+.notice { background: #edf5f1; border: 1px solid #b8d5c9; border-radius: 10px; padding: 14px 18px; }
+.new-user-card { max-width: 620px; }
+.user-created { background: #e0f2e9; font-weight: bold; }
+.permission-folder { overflow: hidden; }
+.permission-folder pre { max-width: 100%; }
+.users-table { min-width: 520px; }
+.skip-link { position: fixed; top: -100px; right: 16px; z-index: 10; background: white; padding: 12px; }
+.skip-link:focus { top: 8px; }
+@media (max-width: 720px) {
+  .admin-layout { display: block; }
+  .sidebar { position: static; margin: 16px 12px; padding: 8px; }
+  .sidebar nav { flex-direction: row; overflow-x: auto; }
+  .sidebar nav a { white-space: nowrap; flex: 0 0 auto; padding: 10px 12px; }
+  .sidebar-label, .sidebar-note { display: none; }
+  main { padding: 0 12px 24px; margin-top: 20px; }
+  .card { padding: 18px; }
+  .logo { font-size: 23px; }
+  .account { flex-wrap: wrap; }
+}

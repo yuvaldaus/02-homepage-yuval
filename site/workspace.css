@@ -1,0 +1,10 @@
+/* תוספות לסייר; העיצוב הכללי משותף למסכי הניהול. */
+textarea { display: block; width: 100%; min-height: 220px; padding: 14px; margin-bottom: 16px; border: 1px solid #aaa; border-radius: 8px; font: 17px/1.7 monospace; resize: vertical; }
+textarea[readonly] { background: #f4f7f5; }
+textarea:focus-visible { outline: 2px solid #006b50; outline-offset: 3px; }
+.identity { color: #52665e; font-size: 14px; }
+.access-label { color: #006b50; font-weight: bold; }
+.creation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; border-top: 1px solid #ddd; }
+.users-table a { color: #006b50; text-underline-offset: 4px; }
+.section-heading code { overflow-wrap: anywhere; }
+@media (max-width: 850px) { .creation-grid { grid-template-columns: 1fr; } }

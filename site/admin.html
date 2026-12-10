@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}} | קפה BIT</title>
+
+  <link rel="stylesheet" href="/admin.css">
+</head>
+
+<body>
+<a class="skip-link" href="#main-content">דילוג לתוכן</a>
+
+  <!-- כותרת האתר ויציאה מהחשבון -->
+  <header>
+    <div class="header-content">
+
+      <a class="logo" href="/">
+        <span dir="ltr">BIT</span> | ניהול קפה ביט
+      </a>
+
+      <div class="account">
+        <span>מחובר בתור <b dir="ltr">admin</b></span>
+
+        <form action="/logout" method="post">
+          <!-- השרת יחליף את הסימון באסימון הגנה -->
+          <input type="hidden" name="csrf_token"
+                 value="{{CSRF_TOKEN}}">
+
+          <button class="logout-button" type="submit">
+            התנתקות
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">ניהול המערכת</p>
+      <nav aria-label="תפריט ניהול">
+        <a href="/admin?tab=permissions" {{NAV_PERMISSIONS}}>הרשאות</a>
+        <a href="/admin?tab=linux" {{NAV_LINUX}}><span dir="ltr">LINUX</span></a>
+        <a href="/admin?tab=users" {{NAV_USERS}}>משתמשים</a>
+        <a href="/admin?tab=new" {{NAV_NEW}}>משתמש חדש</a>
+      </nav>
+      <p class="sidebar-note">קפה BIT · מעבדת מערכות הפעלה</p>
+    </aside>
+    <main id="main-content">
+      <p class="eyebrow">סביבת הניהול</p>
+      <h1>{{PAGE_TITLE}}</h1>
+      <p class="notice" role="status" {{MESSAGE_HIDDEN}}>{{MESSAGE}}</p>
+    <section class="card" {{SHOW_PERMISSIONS}} aria-labelledby="permissions-title">
+
+  <h2 id="permissions-title">מי יכול לעשות מה?</h2>
+
+  <p class="permission-note">
+    מדיניות ההרשאות של המעבדה — לצפייה בלבד.
+    נתוני Linux בפועל מופיעים בכרטיסיית LINUX.
+  </p>
+
+  <div class="permissions-scroll"
+       role="region"
+       aria-label="טבלת מדיניות הרשאות"
+       tabindex="0">
+
+    <table class="permissions-table">
+      <thead>
+        <tr>
+          <th scope="col">קבוצה</th>
+          <th scope="col">
+            מטבח<br>
+            <code dir="ltr">kitchen</code>
+          </th>
+          <th scope="col">
+            הנהלה<br>
+            <code dir="ltr">management</code>
+          </th>
+          <th scope="col">
+            שיווק<br>
+            <code dir="ltr">marketing</code>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th scope="row">
+            מטבח<br>
+            <code dir="ltr">bit_kitchen</code>
+          </th>
+          <td class="permission-write">קריאה וכתיבה</td>
+          <td>קריאה בלבד</td>
+          <td>קריאה בלבד</td>
+        </tr>
+
+        <tr>
+          <th scope="row">
+            הנהלה<br>
+            <code dir="ltr">bit_management</code>
+          </th>
+          <td>קריאה בלבד</td>
+          <td class="permission-write">קריאה וכתיבה</td>
+          <td>קריאה בלבד</td>
+        </tr>
+
+        <tr>
+          <th scope="row">
+            שיווק<br>
+            <code dir="ltr">bit_marketing</code>
+          </th>
+          <td>קריאה בלבד</td>
+          <td>קריאה בלבד</td>
+          <td class="permission-write">קריאה וכתיבה</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p>
+    <strong>קריאה בלבד:</strong>
+    כניסה לתיקייה, הצגת התוכן וקריאת קבצים.
+  </p>
+
+  <p>
+    <strong>קריאה וכתיבה:</strong>
+    בנוסף, יצירת תיקיות וקבצים, עריכה ומחיקה,
+    בכפוף להרשאות הפריט והתיקייה.
+  </p>
+
+  <p class="permission-note">
+    <code dir="ltr">admin</code>
+    הוא חשבון ניהול האתר, ונפרד מקבוצת הנהלה.
+  </p>
+
+</section>
+<section class="card" {{SHOW_LINUX}} aria-labelledby="linux-title">
+  <div class="section-heading">
+    <h2 id="linux-title">המצב בפועל ב־Linux</h2>
+    <a class="refresh-button" href="/admin?tab=linux">רענון נתונים</a>
+  </div>
+
+  <p class="permission-note">
+    הנתונים הבאים נקראים מתוך Linux בכל טעינת העמוד.
+    הם מציגים את הרשאות התיקיות הראשיות.
+    לקבצים ולתיקיות בתוכן עשויות להיות הרשאות אחרות.
+    ACL עשוי להוסיף או להגביל הרשאות.
+    זו אינה בדיקת גישה עבור משתמש מסוים.
+  </p>
+
+  {{PERMISSIONS_DETAILS}}
+
+</section>
+    <section class="card" {{SHOW_USERS}} aria-labelledby="users-title">
+  <h2 id="users-title">משתמשי המערכת</h2>
+  <p class="intro">
+    המשתמשים נקראים מתוך Linux בכל טעינה של העמוד.
+  </p>
+
+  <div style="overflow-x: auto;">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th scope="col">שם משתמש</th>
+          <th scope="col">תפקיד</th>
+          <th scope="col">קבוצת Linux</th>
+          <th scope="col">UID</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {{USER_ROWS}}
+      </tbody>
+    </table>
+  </div>
+</section>
+    <section class="card new-user-card" {{SHOW_NEW}} aria-labelledby="page-title">
+
+      <h2 id="page-title">יצירת משתמש חדש</h2>
+      <p class="intro">הגדירו פרטי כניסה ובחרו תפקיד.</p>
+      <!-- הודעת הצלחה או שגיאה שהשרת ממלא -->
+
+      <form action="/users/create" method="post">
+
+        <!-- הגנה על הפעולה: הערך יגיע מהשרת -->
+        <input type="hidden" name="csrf_token"
+               value="{{CSRF_TOKEN}}">
+
+        <label for="username">שם משתמש</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          dir="ltr"
+          pattern="[a-z][a-z0-9_]{0,30}"
+          maxlength="31"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="username-hint"
+          required
+        >
+
+        <p id="username-hint" class="hint">
+          התחילו באות אנגלית קטנה. אפשר להוסיף ספרות וקו תחתון.
+        </p>
+
+        <label for="password">סיסמה</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          dir="ltr"
+          autocomplete="new-password"
+          maxlength="128"
+          required
+        >
+
+        <label for="role">תפקיד</label>
+        <select id="role" name="role" required>
+          <option value="" disabled selected>בחרו תפקיד</option>
+          <option value="management">מנהל</option>
+          <option value="marketing">שיווק</option>
+          <option value="kitchen">מטבח</option>
+        </select>
+
+        <button class="submit-button" type="submit">
+          יצירת משתמש
+        </button>
+
+      </form>
+    </section>
+  </main>
+  </div>
+<script src="/password.js" defer></script>
+</body>
+</html>
+

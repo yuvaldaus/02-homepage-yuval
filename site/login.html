@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>כניסת צוות | קפה BIT</title>
+
+  <style>
+    /* עיצוב כללי */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #171717;
+    }
+
+    /* כרטיס ההתחברות */
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 36px;
+      background: white;
+      border: 1px solid #dddddd;
+      border-radius: 16px;
+    }
+
+    .logo {
+      margin-bottom: 24px;
+      font-size: 36px;
+      font-weight: bold;
+      color: #006b50;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: #666666;
+      line-height: 1.6;
+    }
+
+    /* שדות הטופס */
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 12px;
+      border: 1px solid #bbbbbb;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 2px solid #006b50;
+      outline-offset: 2px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #006b50;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00513c;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #006b50;
+      outline-offset: 4px;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 24px;
+      text-align: center;
+      color: #006b50;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-card">
+    <div class="logo"><span dir="ltr">BIT</span> | קפה ביט</div>
+
+    <h1>כניסת צוות</h1>
+    <p>הזינו את שם המשתמש והסיסמה שקיבלתם.</p>
+
+    <!--
+      action: הכתובת בשרת שאליה נשלח הטופס.
+      method="post": הנתונים נשלחים בגוף הבקשה,
+      ולא כחלק מכתובת העמוד.
+    -->
+    <form action="/login" method="post">
+
+      <label for="username">שם משתמש</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        dir="ltr"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        maxlength="32"
+        required
+      >
+
+      <label for="password">סיסמה</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        dir="ltr"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit">כניסה</button>
+    </form>
+
+    <a class="back-link" href="/">חזרה לעמוד הבית</a>
+  </main>
+<script src="/password.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סביבת העבודה | קפה BIT</title>
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/rich_editor.css">
+  <script src="/rich_editor.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">דילוג לתוכן</a>
+<header><div class="header-content">
+  <a class="logo" href="/">BIT | קפה ביט</a>
+  <div class="account">
+    <span>מחובר: <b dir="ltr">{{USERNAME}}</b> · {{ROLES}}</span>
+    <form action="/logout" method="post">
+      <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+      <button class="logout-button">התנתקות</button>
+    </form>
+  </div>
+</div></header>
+<div class="admin-layout">
+  <aside class="sidebar">
+    <p class="sidebar-label">תיקיות קפה BIT</p>
+    <nav aria-label="תיקיות העבודה">{{NAV}}</nav>
+    <p class="sidebar-note">הפעולות מתבצעות בזהות משתמש Linux שלך.</p>
+  </aside>
+  <main id="main-content">
+    <p class="eyebrow">סביבת העבודה</p>
+    <h1>תיקיות וקבצים</h1>
+    <p class="notice" role="status" {{MESSAGE_HIDDEN}}>{{MESSAGE}}</p>
+    <section class="card">
+      <div class="section-heading">
+        <p>נתיב במאגר: <code dir="ltr">{{PATH}}</code></p>
+        <a class="refresh-button" href="{{REFRESH}}">רענון</a>
+      </div>
+      {{CONTENT}}
+    </section>
+  </main>
+</div>
+</body>
+</html>
+

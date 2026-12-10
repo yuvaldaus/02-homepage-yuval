@@ -1,0 +1,22 @@
+.rich-shell { margin: 12px 0 20px; }
+.rich-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; background: #f4f5f4; border: 1px solid #ccd4cf; border-radius: 10px 10px 0 0; padding: 10px; }
+.rich-toolbar button { background: transparent; color: #263d32; border: 1px solid transparent; border-radius: 6px; min-width: 38px; min-height: 38px; padding: 6px 9px; font-size: 19px; }
+.rich-toolbar button:hover, .rich-toolbar button[aria-pressed="true"] { background: #dcece3; border-color: #a4c6b5; }
+.rich-toolbar select { width: auto; margin: 0 8px; padding: 6px 10px; min-height: 38px; font-size: 15px; }
+.tool-bold { font-weight: 800; }
+.tool-italic { font-style: italic; }
+.tool-underline { text-decoration: underline; }
+.rich-document { background: white; border: 1px solid #ccd4cf; border-radius: 10px; padding: 24px; min-height: 300px; line-height: 1.8; font-family: Arial, sans-serif; font-size: 18px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rich-editable { border-radius: 0 0 10px 10px; border-top: none; }
+.rich-editable:focus { outline: 2px solid #006b50; outline-offset: 2px; }
+.rich-document h1 { font-size: 30px; margin: 12px 0; }
+.rich-document h2 { font-size: 25px; margin: 12px 0; }
+.rich-document h3 { font-size: 21px; margin: 10px 0; }
+.rich-document p { margin: 8px 0; }
+.rich-document a { color: #006b50; text-decoration: underline; }
+.rich-document ul, .rich-document ol { padding-inline-start: 28px; }
+.rich-status, .rich-help { font-size: 14px; color: #59695f; }
+.rich-over-limit { color: #a32525; }
+.rich-new { margin-top: 24px; border-top: 1px solid #ddd; padding-top: 12px; }
+.rich-new summary { cursor: pointer; color: #006b50; font-weight: bold; padding: 12px 0; }
+@media (max-width: 600px) { .rich-document { padding: 16px; } .rich-toolbar { gap: 3px; padding: 6px; } }
